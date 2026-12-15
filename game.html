@@ -209,6 +209,129 @@ body {
   line-height: 1;
 }
 
+.release-page.hidden,
+.game-card-shell.hidden,
+.release-hero.hidden,
+#releaseCast.hidden { display: none; }
+.release-hero {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 2px 16px rgba(0, 0, 0, 0.04);
+}
+.release-stage {
+  background: #16141c;
+  min-height: 280px;
+}
+.release-stage img {
+  width: 100%;
+  max-height: 520px;
+  object-fit: cover;
+  display: block;
+}
+.release-thumbs {
+  display: flex;
+  gap: 8px;
+  padding: 12px;
+  background: var(--white);
+  overflow-x: auto;
+}
+.release-thumb {
+  width: 108px;
+  height: 64px;
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--games-bg);
+  cursor: pointer;
+  flex: 0 0 auto;
+}
+.release-thumb.is-active { border-color: var(--games-accent); }
+.release-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.release-copy {
+  margin-top: 22px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 32px 36px 28px;
+}
+.release-title {
+  font-size: clamp(1.7rem, 3vw, 2.4rem);
+  font-weight: 900;
+  line-height: 1.25;
+  margin-top: 8px;
+}
+.release-meta {
+  margin-top: 8px;
+  color: var(--ink-faint);
+  font-size: 0.88rem;
+}
+.release-excerpt {
+  margin-top: 14px;
+  color: var(--ink-dim);
+  font-size: 1.02rem;
+  line-height: 1.8;
+}
+.release-copy .steam-btn { margin-top: 18px; }
+.release-block {
+  margin-top: 22px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 28px 36px 32px;
+}
+.release-block h2 {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--ink-faint);
+  margin-bottom: 16px;
+}
+.release-block p { color: var(--ink-dim); line-height: 1.85; }
+.release-block p + p { margin-top: 1em; }
+.release-cast {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+}
+.release-character {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--off-white);
+}
+.release-character img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  display: block;
+  background: var(--games-bg);
+}
+.release-character-body { padding: 14px 16px 16px; }
+.release-character-role {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--games-accent);
+}
+.release-character-name {
+  font-size: 1.15rem;
+  font-weight: 900;
+  margin: 2px 0 8px;
+}
+.release-character-bio {
+  color: var(--ink-dim);
+  font-size: 0.9rem;
+  line-height: 1.7;
+}
+
 .game-nav {
   display: flex;
   justify-content: space-between;
@@ -364,6 +487,7 @@ body {
   .game-detail-info {
     padding: 28px 24px 32px;
   }
+  .release-copy, .release-block { padding: 24px 20px; }
 }
 
 @media (max-width: 576px) {
@@ -398,7 +522,7 @@ body {
 </div>
 
 <div class="game-wrap">
-  <div class="game-card-shell">
+  <div class="game-card-shell" id="gameCardShell">
     <div class="game-detail" id="gameDetail">
       <div class="game-detail-media" id="gameDetailMedia"></div>
       <div class="game-detail-info">
@@ -413,6 +537,7 @@ body {
           <span class="lang-zh-inline">在 Steam 上查看</span>
           <span class="lang-en-inline">View on Steam</span>
         </a>
+        <div id="journalSave" class="journal-save hidden"></div>
       </div>
     </div>
 
@@ -427,6 +552,39 @@ body {
       </p>
     </div>
   </div>
+
+  <article class="release-page hidden" id="releasePage">
+    <div class="release-hero">
+      <div class="release-stage" id="releaseStage"></div>
+      <div class="release-thumbs" id="releaseThumbs"></div>
+    </div>
+    <div class="release-copy">
+      <div class="game-detail-label" id="releaseLabel"></div>
+      <h1 class="release-title" id="releaseTitle"></h1>
+      <p class="release-meta" id="releaseMeta"></p>
+      <p class="release-excerpt" id="releaseExcerpt"></p>
+      <a class="steam-btn" id="releaseSteam" href="#" target="_blank" rel="noopener noreferrer">
+        <span class="steam-btn-icon" aria-hidden="true">▶</span>
+        <span class="lang-zh-inline">在 Steam 上查看</span>
+        <span class="lang-en-inline">View on Steam</span>
+      </a>
+      <div id="releaseJournal" class="journal-save hidden"></div>
+    </div>
+    <section class="release-block" id="releaseAbout">
+      <h2>
+        <span class="lang-zh-inline">游戏简介</span>
+        <span class="lang-en-inline">About the game</span>
+      </h2>
+      <div class="game-detail-desc" id="releaseDesc"></div>
+    </section>
+    <section class="release-block" id="releaseCast">
+      <h2>
+        <span class="lang-zh-inline">角色</span>
+        <span class="lang-en-inline">Characters</span>
+      </h2>
+      <div class="release-cast" id="releaseCharacters"></div>
+    </section>
+  </article>
 
   <section class="game-related hidden" id="gameRelatedArticles" aria-label="Related archive articles">
     <h2 class="game-related-title">
@@ -457,6 +615,9 @@ body {
 <script src="js/games-data.js"></script>
 <script src="js/games-lib.js"></script>
 <script src="js/archive-data.js"></script>
+<script src="js/wgc-config.js"></script>
+<script src="js/wgc-api.js"></script>
+<script src="js/journal.js"></script>
 <script src="game.js"></script>
 <script>
 registerSiteLangHook(function(lang) {

@@ -64,6 +64,28 @@ function getArticlesForGame(gameId) {
   });
 }
 
+function pageLang() {
+  if (typeof getSiteLang === 'function') return getSiteLang();
+  return document.documentElement.lang === 'en' ? 'en' : 'zh';
+}
+
+function fieldText(obj, field) {
+  if (!obj) return '';
+  const zh = obj[field + 'Zh'];
+  const en = obj[field + 'En'];
+  if (pageLang() === 'en') return en || zh || '';
+  return zh || en || '';
+}
+
+function galleryFiles(game) {
+  const files = [];
+  if (game.cover) files.push(game.cover);
+  (game.screenshots || []).forEach(file => {
+    if (file && files.indexOf(file) === -1) files.push(file);
+  });
+  return files;
+}
+
 function renderDescriptionHtml(text) {
   return String(text || '')
     .split(/\n\s*\n/)
@@ -100,13 +122,116 @@ function renderRelatedArticles(gameId) {
   section.classList.remove('hidden');
 }
 
+function renderRelease(game) {
+  const page = document.getElementById('releasePage');
+  page?.classList.remove('hidden');
+
+  const meta = getGameRoleMeta('published');
+  const label = document.getElementById('releaseLabel');
+  if (label) {
+    label.innerHTML =
+      '<span class="lang-zh-inline">' + meta.badgeZh + '</span>' +
+      '<span class="lang-en-inline">' + meta.badgeEn + '</span>';
+  }
+
+  const titleEl = document.getElementById('releaseTitle');
+  if (titleEl) titleEl.textContent = gameText(game, 'title');
+
+  const dev = fieldText(game, 'developer');
+  const metaEl = document.getElementById('releaseMeta');
+  if (metaEl) {
+    metaEl.textContent = dev
+      ? (pageLang() === 'en' ? 'Developer · ' + dev : '开发 ' + dev)
+      : '';
+  }
+
+  const excerptEl = document.getElementById('releaseExcerpt');
+  if (excerptEl) excerptEl.textContent = gameText(game, 'excerpt');
+
+  const descEl = document.getElementById('releaseDesc');
+  if (descEl) descEl.innerHTML = renderDescriptionHtml(gameText(game, 'description'));
+
+  const steam = document.getElementById('releaseSteam');
+  if (steam) {
+    steam.href = game.steamUrl || '#';
+    steam.classList.toggle('is-disabled', !game.steamUrl);
+  }
+
+  const files = galleryFiles(game);
+  const stage = document.getElementById('releaseStage');
+  const thumbs = document.getElementById('releaseThumbs');
+  const hero = page ? page.querySelector('.release-hero') : null;
+
+  function showShot(index) {
+    const src = gameAssetUrl(game, files[index]);
+    if (stage) stage.innerHTML = '<img src="' + escapeHtml(src) + '" alt="">';
+    if (!thumbs) return;
+    thumbs.querySelectorAll('.release-thumb').forEach((btn, i) => {
+      btn.classList.toggle('is-active', i === index);
+    });
+  }
+
+  if (!files.length) {
+    hero?.classList.add('hidden');
+  } else {
+    hero?.classList.remove('hidden');
+    if (thumbs) {
+      thumbs.innerHTML = files.map((file, i) => {
+        const src = gameAssetUrl(game, file);
+        return '<button type="button" class="release-thumb" data-index="' + i + '">' +
+          '<img src="' + escapeHtml(src) + '" alt="">' +
+        '</button>';
+      }).join('');
+      thumbs.hidden = files.length < 2;
+      thumbs.querySelectorAll('.release-thumb').forEach(btn => {
+        btn.addEventListener('click', () => {
+          showShot(Number(btn.getAttribute('data-index')) || 0);
+        });
+      });
+    }
+    showShot(0);
+  }
+
+  const people = Array.isArray(game.characters) ? game.characters : [];
+  const castSection = document.getElementById('releaseCast');
+  const cast = document.getElementById('releaseCharacters');
+  if (!people.length) {
+    castSection?.classList.add('hidden');
+  } else {
+    castSection?.classList.remove('hidden');
+    if (cast) {
+      cast.innerHTML = people.map(person => {
+        const portrait = gameAssetUrl(game, person.portrait);
+        const img = portrait ? '<img src="' + escapeHtml(portrait) + '" alt="">' : '';
+        return '<article class="release-character">' +
+          img +
+          '<div class="release-character-body">' +
+            '<div class="release-character-role">' + escapeHtml(fieldText(person, 'role')) + '</div>' +
+            '<div class="release-character-name">' + escapeHtml(fieldText(person, 'name')) + '</div>' +
+            '<p class="release-character-bio">' + escapeHtml(fieldText(person, 'bio')) + '</p>' +
+          '</div></article>';
+      }).join('');
+    }
+  }
+
+  const journalEl = document.getElementById('releaseJournal');
+  if (journalEl && window.JournalSave) {
+    JournalSave.mount({ root: journalEl, kind: 'game', id: game.id });
+  }
+}
+
 function renderGameDetail() {
   const wrap = document.getElementById('gameDetail');
   const empty = document.getElementById('gameNotFound');
   if (!wrap) return;
 
+  const shell = document.getElementById('gameCardShell');
+  const releaseEl = document.getElementById('releasePage');
+
   if (!currentGame) {
     wrap.classList.add('hidden');
+    shell?.classList.remove('hidden');
+    releaseEl?.classList.add('hidden');
     empty?.classList.remove('hidden');
     document.getElementById('gameRelatedArticles')?.classList.add('hidden');
     document.title = currentLang === 'en'
@@ -115,7 +240,6 @@ function renderGameDetail() {
     return;
   }
 
-  wrap.classList.remove('hidden');
   empty?.classList.add('hidden');
 
   const title = gameText(currentGame, 'title');
@@ -131,11 +255,28 @@ function renderGameDetail() {
 
   const labelEl = document.getElementById('gameDetailLabel');
   if (labelEl) {
-    const listed = isGameListed(currentGame);
-    labelEl.innerHTML = listed
-      ? '<span class="lang-zh-inline">合作收录</span><span class="lang-en-inline">Supported</span>'
-      : '<span class="lang-zh-inline">档案关联</span><span class="lang-en-inline">In the Archives</span>';
+    if (!isGameListed(currentGame)) {
+      labelEl.innerHTML =
+        '<span class="lang-zh-inline">档案关联</span><span class="lang-en-inline">In the Archives</span>';
+    } else {
+      const meta = getGameRoleMeta(getGameRole(currentGame));
+      labelEl.innerHTML =
+        '<span class="lang-zh-inline">' + meta.badgeZh + '</span>' +
+        '<span class="lang-en-inline">' + meta.badgeEn + '</span>';
+    }
   }
+
+  if (getGameRole(currentGame) === 'published') {
+    wrap.classList.add('hidden');
+    shell?.classList.add('hidden');
+    renderRelease(currentGame);
+    renderRelatedArticles(currentGame.id);
+    return;
+  }
+
+  shell?.classList.remove('hidden');
+  releaseEl?.classList.add('hidden');
+  wrap.classList.remove('hidden');
 
   const mediaEl = document.getElementById('gameDetailMedia');
   const titleEl = document.getElementById('gameDetailTitle');
@@ -154,6 +295,11 @@ function renderGameDetail() {
   if (steamEl) {
     steamEl.href = currentGame.steamUrl || '#';
     steamEl.classList.toggle('is-disabled', !currentGame.steamUrl);
+  }
+
+  const journalEl = document.getElementById('journalSave');
+  if (journalEl && window.JournalSave) {
+    JournalSave.mount({ root: journalEl, kind: 'game', id: currentGame.id });
   }
 
   renderRelatedArticles(currentGame.id);
