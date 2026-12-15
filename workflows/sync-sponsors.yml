@@ -1,0 +1,28 @@
+# 爱发电 API 无法从 GitHub 海外 runner 访问（超时或返回 HTML）。
+# 赞助人同步请在本机执行：.\scripts\sync-sponsors.ps1
+# 然后把 sponsors.json 上传到仓库根目录。
+
+name: Sync Afdian sponsors
+
+on:
+  workflow_dispatch:
+
+jobs:
+  local-sync-reminder:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 说明
+        run: |
+          echo "=========================================="
+          echo "  爱发电赞助人无法在 GitHub 云端自动同步"
+          echo "=========================================="
+          echo ""
+          echo "GitHub Actions 服务器在海外，访问 ifdian.net / afdian.com 会超时。"
+          echo "你之前在本机已成功同步过（231 人），请继续用本地方式："
+          echo ""
+          echo "  1. 在 Windows 打开 PowerShell"
+          echo "  2. cd D:\weirdgamesclub"
+          echo "  3. .\scripts\sync-sponsors.ps1"
+          echo "  4. 把生成的 sponsors.json 上传到 GitHub 根目录"
+          echo ""
+          echo "不要在此 workflow 里运行 sync-sponsors.mjs，它一定会失败。"
