@@ -34,9 +34,41 @@
       "titleEn": "[Placeholder] VN: Mycelium Marriage",
       "excerptZh": "对话选项会悄悄改变背景菌丝的生长方向——选错也许只是另一种结局。",
       "excerptEn": "Dialogue choices quietly steer the mycelium in the background — the wrong pick might just be another ending.",
-      "descriptionZh": "第三款占位游戏。替换 `id`、标题与 `steamUrl` 后，列表卡片和详情页会自动更新。\n\n`cover` 字段填文件名（如 `cover.jpg`），图片放在 `images/games/{id}/` 目录下即可。",
-      "descriptionEn": "Third placeholder entry. Update `id`, titles, and `steamUrl` — the list cards and detail page will follow.\n\nSet `cover` to a filename (e.g. `cover.jpg`) and put assets under `images/games/{id}/`.",
-      "cover": "",
+      "descriptionZh": "这是同好会发行页的占位文案。换成真游戏时，直接改标题、简介和 Steam 链接。\n\n图片放在 images/games/这个游戏的 id/ 下面。cover 是首图，screenshots 是图集，角色肖像填在 characters 里。",
+      "descriptionEn": "Placeholder copy for a game we publish. Swap the title, the blurb, and the Steam link when the real game is ready.\n\nPut images in images/games/{id}/. cover is the hero, screenshots fill the gallery, and character portraits live on each character.",
+      "developerZh": "占位工作室",
+      "developerEn": "Placeholder Studio",
+      "cover": "cover.svg",
+      "screenshots": ["shot-1.svg", "shot-2.svg"],
+      "characters": [
+        {
+          "nameZh": "孢子",
+          "nameEn": "Spore",
+          "roleZh": "新郎",
+          "roleEn": "Groom",
+          "portrait": "char-spore.svg",
+          "bioZh": "把婚誓写进菌丝里的人。选错一句，林子会记住。",
+          "bioEn": "He writes the vows into the mycelium. Pick the wrong line, and the woods remember."
+        },
+        {
+          "nameZh": "菌盖",
+          "nameEn": "Cap",
+          "roleZh": "新娘",
+          "roleEn": "Bride",
+          "portrait": "char-cap.svg",
+          "bioZh": "婚礼的另一半。她的回答会改背景里菌丝的走向。",
+          "bioEn": "The other half of the wedding. Her answers bend the mycelium in the background."
+        },
+        {
+          "nameZh": "司仪",
+          "nameEn": "The Host",
+          "roleZh": "林中司仪",
+          "roleEn": "Officiant",
+          "portrait": "char-host.svg",
+          "bioZh": "不站在任何一边。只负责把下一句问题递到你面前。",
+          "bioEn": "Takes no side. Only hands you the next question."
+        }
+      ],
       "steamUrl": "https://store.steampowered.com/app/0/"
     },
     {
