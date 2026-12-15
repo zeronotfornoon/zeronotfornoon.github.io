@@ -91,11 +91,15 @@ function findGamesByIds(ids) {
     .filter(Boolean);
 }
 
+function gameAssetUrl(game, file) {
+  const name = String(file || '').trim();
+  if (!name || !game) return '';
+  if (/^(https?:|\/|images\/|data:)/i.test(name)) return name;
+  return 'images/games/' + game.id + '/' + name.replace(/^\.\//, '');
+}
+
 function gameCoverUrl(game) {
-  const cover = String(game.cover || '').trim();
-  if (!cover) return '';
-  if (/^(https?:|\/|images\/|data:)/i.test(cover)) return cover;
-  return 'images/games/' + game.id + '/' + cover.replace(/^\.\//, '');
+  return gameAssetUrl(game, game && game.cover);
 }
 
 function gameText(game, field) {
