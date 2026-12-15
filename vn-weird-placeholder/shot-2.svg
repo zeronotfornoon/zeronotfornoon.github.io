@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540">
+  <rect width="960" height="540" fill="#121018"/>
+  <circle cx="250" cy="250" r="90" fill="#e8a0b4"/>
+  <circle cx="250" cy="236" r="8" fill="#111"/>
+  <circle cx="286" cy="236" r="8" fill="#111"/>
+  <circle cx="620" cy="270" r="110" fill="#c4b8dc"/>
+  <circle cx="590" cy="252" r="8" fill="#111"/>
+  <circle cx="640" cy="252" r="8" fill="#111"/>
+  <path d="M250 340 C360 420 500 420 620 360" fill="none" stroke="#8b7aad" stroke-width="8"/>
+  <text x="480" y="490" text-anchor="middle" fill="#f5f5f7" font-family="sans-serif" font-size="26">礼堂</text>
+</svg>

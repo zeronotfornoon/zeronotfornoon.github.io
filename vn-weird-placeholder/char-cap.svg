@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 480">
+  <rect width="480" height="480" fill="#24182c"/>
+  <ellipse cx="240" cy="150" rx="120" ry="58" fill="#e8a0b4"/>
+  <circle cx="240" cy="230" r="86" fill="#f7e7ee"/>
+  <circle cx="212" cy="220" r="8" fill="#111"/>
+  <circle cx="268" cy="220" r="8" fill="#111"/>
+  <path d="M220 256 Q240 244 260 256" fill="none" stroke="#111" stroke-width="6"/>
+  <rect x="198" y="314" width="84" height="96" rx="28" fill="#c4b8dc"/>
+  <text x="240" y="450" text-anchor="middle" fill="#f5f5f7" font-family="sans-serif" font-size="28">菌盖</text>
+</svg>

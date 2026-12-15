@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 480">
+  <rect width="480" height="480" fill="#2a2036"/>
+  <circle cx="240" cy="210" r="92" fill="#f2eef8"/>
+  <circle cx="210" cy="198" r="8" fill="#111"/>
+  <circle cx="270" cy="198" r="8" fill="#111"/>
+  <path d="M214 236 Q240 252 266 236" fill="none" stroke="#111" stroke-width="6"/>
+  <rect x="196" y="300" width="88" height="110" rx="30" fill="#e8a0b4"/>
+  <text x="240" y="450" text-anchor="middle" fill="#f5f5f7" font-family="sans-serif" font-size="28">孢子</text>
+</svg>
