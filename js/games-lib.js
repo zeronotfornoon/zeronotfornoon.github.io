@@ -94,8 +94,10 @@ function findGamesByIds(ids) {
 function gameAssetUrl(game, file) {
   const name = String(file || '').trim();
   if (!name || !game) return '';
-  if (/^(https?:|\/|images\/|data:)/i.test(name)) return name;
-  return 'images/games/' + game.id + '/' + name.replace(/^\.\//, '');
+  if (/^(https?:|data:)/i.test(name)) return name;
+  if (name.charAt(0) === '/' || /^images\//i.test(name)) return encodeURI(name);
+  return 'images/games/' + encodeURIComponent(game.id) + '/' +
+    encodeURIComponent(name.replace(/^\.\//, ''));
 }
 
 function gameCoverUrl(game) {
