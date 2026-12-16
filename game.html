@@ -32,6 +32,73 @@ body {
   font-family: 'Noto Sans SC', sans-serif;
   line-height: 1.7;
 }
+.spore-fall {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.spore-fall span {
+  position: absolute;
+  top: -72px;
+  width: 28px;
+  height: 36px;
+  animation: shroom-fall linear infinite;
+}
+.spore-fall span::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 17px;
+  background: #e8a0b4;
+  border-radius: 50% 50% 44% 44%;
+  box-shadow:
+    inset 0 -3px 0 rgba(176, 84, 112, 0.28),
+    6px 6px 0 -2px rgba(255, 255, 255, 0.92),
+    14px 5px 0 -3px rgba(255, 255, 255, 0.75);
+}
+.spore-fall span::after {
+  content: '';
+  position: absolute;
+  top: 14px;
+  left: 50%;
+  width: 9px;
+  height: 17px;
+  margin-left: -4.5px;
+  background: linear-gradient(180deg, #f8f0f3 0%, #e3ccd4 100%);
+  border-radius: 2px 2px 6px 6px;
+}
+.spore-fall span:nth-child(3n) { width: 18px; height: 24px; }
+.spore-fall span:nth-child(3n)::before { height: 11px; }
+.spore-fall span:nth-child(3n)::after { width: 6px; height: 11px; top: 9px; margin-left: -3px; }
+.spore-fall span:nth-child(4n) { width: 34px; height: 44px; }
+.spore-fall span:nth-child(4n)::before { height: 20px; }
+.spore-fall span:nth-child(4n)::after { width: 11px; height: 20px; top: 16px; margin-left: -5.5px; }
+.spore-fall span:nth-child(3n+2)::before { background: #f3c9d4; }
+.spore-fall span:nth-child(5n)::before { background: #d47896; }
+.spore-fall span:nth-child(1)  { left: 4%;  animation-duration: 32s; animation-delay: -6s; }
+.spore-fall span:nth-child(2)  { left: 13%; animation-duration: 26s; animation-delay: -14s; }
+.spore-fall span:nth-child(3)  { left: 22%; animation-duration: 38s; animation-delay: -2s; }
+.spore-fall span:nth-child(4)  { left: 31%; animation-duration: 29s; animation-delay: -21s; }
+.spore-fall span:nth-child(5)  { left: 40%; animation-duration: 34s; animation-delay: -9s; }
+.spore-fall span:nth-child(6)  { left: 49%; animation-duration: 24s; animation-delay: -17s; }
+.spore-fall span:nth-child(7)  { left: 58%; animation-duration: 40s; animation-delay: -4s; }
+.spore-fall span:nth-child(8)  { left: 67%; animation-duration: 27s; animation-delay: -12s; }
+.spore-fall span:nth-child(9)  { left: 76%; animation-duration: 35s; animation-delay: -23s; }
+.spore-fall span:nth-child(10) { left: 85%; animation-duration: 30s; animation-delay: -8s; }
+.spore-fall span:nth-child(11) { left: 93%; animation-duration: 36s; animation-delay: -16s; }
+.spore-fall span:nth-child(12) { left: 18%; animation-duration: 42s; animation-delay: -28s; }
+@keyframes shroom-fall {
+  0%   { transform: translate3d(0, -12vh, 0) rotate(-8deg); }
+  45%  { transform: translate3d(18px, 48vh, 0) rotate(7deg); }
+  100% { transform: translate3d(-12px, 112vh, 0) rotate(-5deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .spore-fall { display: none; }
+}
 
 .lang-bar {
   position: fixed;
@@ -102,6 +169,8 @@ body {
 .lang-btn.active { background: var(--ink); color: var(--white); }
 
 .game-wrap {
+  position: relative;
+  z-index: 1;
   max-width: 1040px;
   margin: 0 auto;
   padding: calc(72px + 36px) 24px 80px;
@@ -214,6 +283,7 @@ body {
 .release-hero.hidden,
 #releaseCast.hidden { display: none; }
 .release-hero {
+  margin-top: 22px;
   background: var(--white);
   border: 1px solid var(--border);
   border-radius: 16px;
@@ -255,12 +325,44 @@ body {
   object-fit: cover;
   display: block;
 }
+.release-sticker {
+  position: absolute;
+  top: -16px;
+  left: 22px;
+  z-index: 2;
+  display: inline-block;
+  padding: 11px 16px 10px;
+  background: #fffef8;
+  border: 1px solid var(--pink);
+  box-shadow:
+    2px 3px 0 rgba(212, 96, 126, 0.12),
+    inset 0 -1px 0 rgba(212, 96, 126, 0.08);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #d4607e;
+  line-height: 1.35;
+  transform: rotate(-8deg);
+}
+.release-sticker::before {
+  content: '';
+  position: absolute;
+  top: -7px;
+  left: 18px;
+  width: 42px;
+  height: 14px;
+  background: rgba(232, 160, 180, 0.42);
+  border: 1px solid rgba(212, 96, 126, 0.35);
+  transform: rotate(-4deg);
+}
 .release-copy {
-  margin-top: 22px;
+  position: relative;
+  overflow: visible;
+  margin-top: 18px;
   background: var(--white);
   border: 1px solid var(--border);
   border-radius: 16px;
-  padding: 32px 36px 28px;
+  padding: 40px 36px 28px;
 }
 .release-title {
   font-size: clamp(1.7rem, 3vw, 2.4rem);
@@ -298,7 +400,7 @@ body {
 .release-block p + p { margin-top: 1em; }
 .release-cast {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 16px;
 }
 .release-character {
@@ -309,8 +411,9 @@ body {
 }
 .release-character img {
   width: 100%;
-  aspect-ratio: 1;
-  object-fit: cover;
+  aspect-ratio: 3 / 4;
+  object-fit: contain;
+  object-position: center top;
   display: block;
   background: var(--games-bg);
 }
@@ -395,6 +498,8 @@ body {
 }
 
 .page-footer {
+  position: relative;
+  z-index: 1;
   text-align: center;
   padding: 24px 16px 40px;
   color: var(--ink-faint);
@@ -495,6 +600,7 @@ body {
   .site-logo-img { height: 44px; max-width: 200px; }
   .bar-title { display: none; }
   .game-wrap { padding: calc(72px + 20px) 16px 60px; }
+  .release-cast { grid-template-columns: 1fr; }
 }
 
 .lang-zh-inline, .lang-en-inline { display: none; }
@@ -502,6 +608,12 @@ body {
 </style>
 </head>
 <body>
+
+<div class="spore-fall" aria-hidden="true">
+  <span></span><span></span><span></span><span></span>
+  <span></span><span></span><span></span><span></span>
+  <span></span><span></span><span></span><span></span>
+</div>
 
 <div class="lang-bar">
   <div class="lang-bar-left">
@@ -554,11 +666,11 @@ body {
   </div>
 
   <article class="release-page hidden" id="releasePage">
-    <div class="release-hero">
-      <div class="release-stage" id="releaseStage"></div>
-      <div class="release-thumbs" id="releaseThumbs"></div>
-    </div>
     <div class="release-copy">
+      <div class="release-sticker">
+        <span class="lang-zh-inline">野菌计划</span>
+        <span class="lang-en-inline">Mushroom Land</span>
+      </div>
       <div class="game-detail-label" id="releaseLabel"></div>
       <h1 class="release-title" id="releaseTitle"></h1>
       <p class="release-meta" id="releaseMeta"></p>
@@ -569,6 +681,10 @@ body {
         <span class="lang-en-inline">View on Steam</span>
       </a>
       <div id="releaseJournal" class="journal-save hidden"></div>
+    </div>
+    <div class="release-hero">
+      <div class="release-stage" id="releaseStage"></div>
+      <div class="release-thumbs" id="releaseThumbs"></div>
     </div>
     <section class="release-block" id="releaseAbout">
       <h2>
