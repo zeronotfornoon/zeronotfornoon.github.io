@@ -38,14 +38,14 @@
       "descriptionEn": "A kinetic visual novel about the immovable gravity of the future, and tempting inertia of the past. Follow two stories about girls trying to navigate the changing world around them, and watch as they change the people they love, too. ",
       "developerZh": "Mushroom Computer, papersephone",
       "developerEn": "Mushroom Computer, papersephone",
-      "cover": "main capsule.png",
+      "cover": "/main capsule.png",
       "screenshots": [
-        "screenshot1.jpg",
-        "screenshot2.jpg",
-        "screenshot3.jpg",
-        "screenshot4.jpg",
-        "screenshot5.jpg",
-        "screenshot6.jpg"
+        "/screenshot1.jpg",
+        "/screenshot2.jpg",
+        "/screenshot3.jpg",
+        "/screenshot4.jpg",
+        "/screenshot5.jpg",
+        "/screenshot6.jpg"
       ],
       "characters": [
         {
@@ -53,7 +53,7 @@
           "nameEn": "Amanita Heller",
           "roleZh": "摄影师",
           "roleEn": "Photographer",
-          "portrait": "nita 1 hm.png",
+          "portrait": "/nita 1 hm.png",
           "bioZh": "开朗。焦虑。没有女朋友就睡不着。取景器。",
           "bioEn": "Cheery. Anxious. Can’t sleep without her girlfriend. The viewfinder. "
         },
@@ -62,7 +62,7 @@
           "nameEn": "Galia Rosenbaum",
           "roleZh": "社畜",
           "roleEn": "Wage slave",
-          "portrait": "galia 1 def.png",
+          "portrait": "/galia 1 def.png",
           "bioZh": "固执。体贴。没有对未来的保障就睡不着。照片的景色。",
           "bioEn": "Headstrong. Caring. Can’t sleep without a stable promise of the future. The view. "
         },
@@ -71,7 +71,7 @@
           "nameEn": "66 5F 6E",
           "roleZh": "幸存者？",
           "roleEn": "Survivor?",
-          "portrait": "cg1b (clean).png",
+          "portrait": "/cg1b (clean).png",
           "bioZh": "疲惫。脆弱。游荡于破碎不堪的世界之中。歌曲的旋律。",
           "bioEn": "Tired. Tenuous. Wanders a world broken beyond repair. The melody. "
         },
@@ -80,7 +80,7 @@
           "nameEn": "...Mushroom?",
           "roleZh": "有机物",
           "roleEn": "Organic",
-          "portrait": "bg ryazan shroomers.png",
+          "portrait": "/bg ryazan shroomers.png",
           "bioZh": "活泼。乐观。扎根于时空之中。歌词的配乐。",
           "bioEn": "Playful. Optimistic. Rooted in space and time. The backdrop."
         }
